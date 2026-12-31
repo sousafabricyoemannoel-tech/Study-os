@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101722"><meta name="description" content="STUDY OS — sua central de gestão acadêmica.">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><title>STUDY OS</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>STUDY <b>OS</b><small>ACADEMIC WORKSPACE</small></span></a>
+    <div class="side-label">ESPAÇO ACADÊMICO</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+      <button class="nav-item" data-page="subjects"><span>◫</span> Disciplinas</button>
+      <button class="nav-item" data-page="planner"><span>☷</span> Planejamento</button>
+      <button class="nav-item" data-page="flashcards"><span>◇</span> Flashcards</button>
+      <button class="nav-item" data-page="library"><span>▤</span> Biblioteca</button>
+      <button class="nav-item" data-page="grades"><span>▥</span> Notas e simulados</button>
+      <button class="nav-item" data-page="courses"><span>▣</span> Cursos</button>
+      <button class="nav-item" data-page="focus"><span>◷</span> Foco</button>
+      <button class="nav-item" data-page="reports"><span>⌁</span> Desempenho</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="sync-status"><i></i><span><b>Modo local ativo</b><small>Seus dados ficam neste dispositivo</small></span></div><button class="nav-item" data-page="settings"><span>⚙</span> Configurações</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">ESPAÇO ACADÊMICO <span>/</span> <b id="pageCrumb">Visão geral</b></div><div class="top-actions"><span class="date-chip" id="today"></span><button class="avatar" title="Perfil">F</button></div></header>
+    <div class="content" id="content"></div>
+    <footer>STUDY OS <span>•</span> Seu conhecimento, organizado.</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+<script src="app.js"></script>
+</body></html>
