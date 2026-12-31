@@ -1,36 +1,105 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101722"><meta name="description" content="STUDY OS — sua central de gestão acadêmica.">
-  <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css"><title>STUDY OS</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171329">
+  <meta name="description" content="STUDY OS — sua central de organização e evolução acadêmica.">
+  <meta name="application-name" content="STUDY OS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>STUDY OS — Espaço Acadêmico</title>
+  <style>
+    :root { --blue:#9a78f5; --cyan:#c3b3ff; }
+    .brand { gap:12px; padding-bottom:32px; }
+    .brand-mark {
+      width:39px;
+      height:39px;
+      flex:0 0 39px;
+      border-radius:13px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      background:linear-gradient(145deg,#a78bfa,#7653d6);
+      box-shadow:0 5px 16px #8b5cf633;
+    }
+    .brand-mark svg { width:27px; height:27px; display:block; }
+    .brand b { color:#ad91ff; }
+    .nav-item.active { box-shadow:inset 3px 0 #a78bfa; }
+    .nav-item.active span, .stat-icon { color:#b49aff; }
+    .btn { border-color:#8062d5; background:#7653d6; }
+    .btn:hover { background:#8968e8; }
+    .pill { background:#30264d; color:#c8b8ff; }
+    .progress i { background:linear-gradient(90deg,#8b68e8,#c2aaff); }
+    .avatar { border-color:#7255bd; background:#30264d; color:#d8ccff; }
+    .sync-status i { background:#8cdbb7; box-shadow:0 0 10px #8cdbb766; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        scroll-behavior:auto!important;
+        transition:none!important;
+        animation:none!important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>STUDY <b>OS</b><small>ACADEMIC WORKSPACE</small></span></a>
-    <div class="side-label">ESPAÇO ACADÊMICO</div>
-    <nav id="nav">
-      <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
-      <button class="nav-item" data-page="subjects"><span>◫</span> Disciplinas</button>
-      <button class="nav-item" data-page="planner"><span>☷</span> Planejamento</button>
-      <button class="nav-item" data-page="flashcards"><span>◇</span> Flashcards</button>
-      <button class="nav-item" data-page="library"><span>▤</span> Biblioteca</button>
-      <button class="nav-item" data-page="grades"><span>▥</span> Notas e simulados</button>
-      <button class="nav-item" data-page="courses"><span>▣</span> Cursos</button>
-      <button class="nav-item" data-page="focus"><span>◷</span> Foco</button>
-      <button class="nav-item" data-page="reports"><span>⌁</span> Desempenho</button>
-    </nav>
-    <div class="sidebar-bottom"><div class="sync-status"><i></i><span><b>Modo local ativo</b><small>Seus dados ficam neste dispositivo</small></span></div><button class="nav-item" data-page="settings"><span>⚙</span> Configurações</button></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="crumb">ESPAÇO ACADÊMICO <span>/</span> <b id="pageCrumb">Visão geral</b></div><div class="top-actions"><span class="date-chip" id="today"></span><button class="avatar" title="Perfil">F</button></div></header>
-    <div class="content" id="content"></div>
-    <footer>STUDY OS <span>•</span> Seu conhecimento, organizado.</footer>
-  </main>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<div class="modal-backdrop" id="modalBackdrop"><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
-<script src="app.js"></script>
-</body></html>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#dashboard" aria-label="STUDY OS — Visão geral">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 11.5c7.1-2.3 13.2-.9 18.5 4.1v25c-5.3-5-11.4-6.4-18.5-4.1v-25Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M42.5 11.5c-7.1-2.3-13.2-.9-18.5 4.1v25c5.3-5 11.4-6.4 18.5-4.1v-25Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+            <path d="M24 16v24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M33.5 4.5v10l-3.5-2.2-3.5 2.2v-10" fill="#E9DFFF" stroke="#E9DFFF" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>STUDY <b>OS</b><small>ESPAÇO ACADÊMICO</small></span>
+      </a>
+
+      <div class="side-label">ESPAÇO ACADÊMICO</div>
+      <nav id="nav" aria-label="Seções">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-page="subjects"><span>◫</span> Disciplinas</button>
+        <button class="nav-item" data-page="planner"><span>☷</span> Planejamento</button>
+        <button class="nav-item" data-page="flashcards"><span>◇</span> Flashcards</button>
+        <button class="nav-item" data-page="library"><span>▤</span> Biblioteca</button>
+        <button class="nav-item" data-page="grades"><span>▥</span> Notas e simulados</button>
+        <button class="nav-item" data-page="courses"><span>▣</span> Cursos</button>
+        <button class="nav-item" data-page="focus"><span>◷</span> Foco</button>
+        <button class="nav-item" data-page="reports"><span>⌁</span> Desempenho</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sync-status">
+          <i></i>
+          <span><b>Modo local ativo</b><small>Seus dados ficam neste dispositivo</small></span>
+        </div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Configurações</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu" aria-controls="sidebar">☰</button>
+        <div class="crumb">ESPAÇO ACADÊMICO <span>/</span> <b id="pageCrumb">Visão geral</b></div>
+        <div class="top-actions">
+          <span class="date-chip" id="today"></span>
+          <button class="avatar" title="Perfil" aria-label="Perfil">F</button>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+      <footer>STUDY OS <span>•</span> Seu conhecimento, organizado.</footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
