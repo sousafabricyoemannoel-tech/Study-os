@@ -1,12 +1,38 @@
+
 {
-  "name": "STUDY OS — Espaço Acadêmico",
-  "short_name": "STUDY OS",
-  "description": "Sua central de gestão acadêmica.",
+  "id": "./",
+  "name": "STUDY OS",
+  "short_name": "STUDY",
+  "description": "Sua central de organização e evolução acadêmica.",
   "lang": "pt-BR",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c121b",
-  "theme_color": "#101722",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "orientation": "portrait",
+  "background_color": "#171329",
+  "theme_color": "#171329",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
